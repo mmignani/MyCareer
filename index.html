@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trayectoria GM Argentina &amp; Suite Centro de Control GPSC</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            corp: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f172a',
+              950: '#0b1120',
+            },
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.14)',
+            'glow': '0 0 28px rgba(37, 99, 235, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-grid-light {
+      background-image: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .bg-grid-dark {
+      background-image: radial-gradient(rgba(147, 197, 253, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .flow-arrow { animation: pulseFlow 2s ease-in-out infinite; }
+
+    /* Modo Presentación para proyector / pantalla compartida */
+    body.presentation-mode {
+      font-size: 108%;
+    }
+    body.presentation-mode header .nav-links-extra { display: none; }
+    body.presentation-mode #seguridad,
+    body.presentation-mode #footer-section { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-corp-600 selection:text-white">
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0b1120]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-sm font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Centro de Control GPSC</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Marcelo Andres Mignani Ettore · GM Argentina</div>
+        </div>
+      </div>
+
+      <nav class="nav-links-extra hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#trayectoria" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Trayectoria GM</a>
+        <a href="#camino" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Camino 2026</a>
+        <a href="#herramientas" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Suite GPSC</a>
+        <a href="#arquitectura" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Arquitectura</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button id="btnPresentation" type="button" title="Alternar Modo Presentación (Pantalla completa)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+          </svg>
+          <span class="hidden sm:inline" id="textPresentation">Modo Presentación</span>
+        </button>
+
+        <button id="btnTheme" type="button" aria-label="Cambiar tema claro/oscuro"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero & KPI Summary -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0f172a]">
+    <div class="absolute inset-0 bg-grid-light dark:bg-grid-dark pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-400/10 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300 text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Portfolio Ejecutivo · General Motors Argentina (Alvear) · 2010 – 2026
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+          De la Línea de Producción a la <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">Innovación Digital</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+          16 años de evolución en General Motors Argentina — Abastecimiento, Sistemas, Control de Inventario, IMM Planning SAP y el ecosistema de herramientas Centro de Control GPSC.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#trayectoria" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition-all">
+            Ver Trayectoria GM
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </a>
+          <a href="#herramientas" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-all">
+            Explorar los 7 módulos GPSC
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Executive KPI Cards -->
+  <section id="kpis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">16 Años</div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Trayectoria en GM</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">2010 – 2026</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">7 Herramientas</div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Suite GPSC activa</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Operación, PO y auditoría</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">4 Fuentes SAP</div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Integración directa</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">MB51, AR RO-WE-WF, PODetail, HistAp</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#0f172a] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-soft flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">100% Local</div>
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Zero-Server</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Privacidad total de datos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Trayectoria Completa en GM Argentina (2010 – 2026) -->
+  <section id="trayectoria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Historia &amp; Evolución</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
+        Trayectoria Completa en GM Argentina (2010 – 2026)
+      </h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+        Recorrido desde la operación directa en la línea de producción hasta la programación en Access, la especialización en MGO, el análisis integral de inventarios y la innovación digital en IMM Planning SAP. Seleccioná cada etapa para explorar sus hitos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Vertical Timeline Buttons -->
+      <div class="lg:col-span-5 space-y-3" id="gmTimelineSteps"></div>
+
+      <!-- Right: Detailed Stage Panel -->
+      <div class="lg:col-span-7 bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft sticky top-24 transition-all" id="gmTimelineDetail"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Camino Recorrido 2026 (Upskilling & Consolidación) -->
+  <section id="camino" class="border-y border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#0f172a]/50 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Foco Estratégico 2026</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
+          Camino Recorrido 2026 (Upskilling &amp; Consolidación)
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+          Hacé clic en cada tarjeta para conocer cómo el cierre en Control de Inventario y la formación continua dieron origen a la Suite GPSC.
+        </p>
+      </div>
+
+      <!-- 4 Clickable Milestone Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="milestones2026Grid"></div>
+
+      <!-- Expanded Milestone Detail -->
+      <div class="mt-6 bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-soft" id="milestones2026Detail"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Suite de Herramientas — Centro de Control GPSC -->
+  <section id="herramientas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Ecosistema GPSC</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
+          Suite de Herramientas — Centro de Control GPSC
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+          Hacé clic en cualquier módulo para abrir su ficha ejecutiva con el problema resuelto, funcionalidades clave, entradas/salidas de datos y beneficio principal (sin datos confidenciales).
+        </p>
+      </div>
+
+      <div class="relative w-full md:w-72 flex-shrink-0">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="Buscar módulo, SAP, SolPed..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all shadow-sm" />
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="filterTabs" class="flex flex-wrap gap-2 mb-8 pb-2 border-b border-slate-200 dark:border-slate-800">
+      <button data-cat="Todas" class="tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-700 text-white dark:bg-blue-600 shadow-sm">
+        Todas <span class="ml-1 opacity-80 text-[11px]">(7)</span>
+      </button>
+      <button data-cat="Inventario & SAP" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Inventario &amp; SAP
+      </button>
+      <button data-cat="PO & Proveedores" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+        PO &amp; Proveedores
+      </button>
+      <button data-cat="Automatización & Reportes" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Automatización &amp; Reportes
+      </button>
+    </div>
+
+    <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-[#0f172a] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <p class="text-slate-600 dark:text-slate-400 font-medium">No se encontraron herramientas que coincidan con tu búsqueda.</p>
+      <button id="btnResetFilters" class="mt-3 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">Limpiar filtros</button>
+    </div>
+  </section>
+
+  <!-- Section 5: Local Architecture & Value -->
+  <section id="arquitectura" class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a]/70 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Arquitectura Local &amp; Valor</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
+          Zero-Server: Privacidad y Portabilidad Total
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Los archivos corporativos de SAP nunca salen del equipo del usuario. Todo el procesamiento, cruce y visualización corre localmente en el navegador.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+        <!-- Step 1 -->
+        <div class="lg:col-span-3 bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+            <span class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold">1</span>
+            Archivos SAP / Excel (.xlsx)
+          </div>
+          <div class="space-y-2.5">
+            <div class="px-3 py-2 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
+              <span>MB51</span><span class="text-[10px] text-slate-400 font-normal">Movimientos</span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
+              <span>AR RO-WE-WF</span><span class="text-[10px] text-slate-400 font-normal">Stock &amp; Aging</span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
+              <span>PODetail</span><span class="text-[10px] text-slate-400 font-normal">Órdenes Compra</span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-between">
+              <span>HistApMRP / HistAp</span><span class="text-[10px] text-slate-400 font-normal">Aprobaciones</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 flex justify-center">
+          <div class="flow-arrow text-blue-600 dark:text-blue-400 rotate-90 lg:rotate-0">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="lg:col-span-3 bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-glow border border-blue-700/60">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-200 mb-4">
+            <span class="w-6 h-6 rounded-full bg-white/15 text-white flex items-center justify-center font-bold">2</span>
+            Procesamiento Local
+          </div>
+          <div class="text-center py-2">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-white/10 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-base">Navegador (HTML5 + JS)</h3>
+            <p class="text-xs text-blue-100/80 mt-2 leading-relaxed">
+              Cruces en memoria, reglas de negocio automáticas y valuación ARS/USD sin servidores ni bases de datos externas.
+            </p>
+            <div class="mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Zero-Server · 100% Privado
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 flex justify-center">
+          <div class="flow-arrow text-blue-600 dark:text-blue-400 rotate-90 lg:rotate-0">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="lg:col-span-3 bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+            <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">3</span>
+            Salidas Ejecutivas
+          </div>
+          <div class="space-y-2.5">
+            <div class="px-3 py-2.5 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs">
+              <div class="font-semibold text-slate-800 dark:text-slate-100">Dashboards Interactivos</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Filtros, KPIs, gráficos y alertas</div>
+            </div>
+            <div class="px-3 py-2.5 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs">
+              <div class="font-semibold text-slate-800 dark:text-slate-100">Exportación HTML Embebido</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Portabilidad total en un solo archivo</div>
+            </div>
+            <div class="px-3 py-2.5 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 text-xs">
+              <div class="font-semibold text-slate-800 dark:text-slate-100">Privacidad Corporativa</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Cero transmisión de datos externos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value highlights -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+          </div>
+          <div class="text-xs"><span class="font-bold text-slate-900 dark:text-white block">Zero-Server &amp; Privacidad</span><span class="text-slate-500 dark:text-slate-400">Datos procesados localmente</span></div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+          </div>
+          <div class="text-xs"><span class="font-bold text-slate-900 dark:text-white block">Portabilidad Total</span><span class="text-slate-500 dark:text-slate-400">Un solo archivo, cero instalación</span></div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
+          </div>
+          <div class="text-xs"><span class="font-bold text-slate-900 dark:text-white block">Listo para Reuniones</span><span class="text-slate-500 dark:text-slate-400">Modo presentación y sin datos sensibles</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Notice -->
+  <section id="seguridad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div class="w-12 h-12 rounded-xl bg-blue-700 dark:bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-slate-950 dark:text-white">Confidencialidad &amp; Cumplimiento Corporativo</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+          Esta presentación expone únicamente la <strong>trayectoria profesional, arquitectura y capacidades funcionales</strong> de las herramientas desarrolladas. No incluye montos reales, números de orden de compra ni datos sensibles de General Motors.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer-section" class="border-t border-slate-200 dark:border-slate-800 py-8 bg-white dark:bg-[#0b1120]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="font-semibold text-slate-800 dark:text-slate-200">
+        Marcelo Andres Mignani Ettore · General Motors Argentina (Alvear) · Portfolio Ejecutivo 2026
+      </div>
+      <div>
+        Archivo autónomo (Single-File HTML) · Diseñado para presentaciones en vivo
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 p-6 pb-4 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-start gap-3.5">
+          <div id="modalIconWrap" class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"></div>
+          <div>
+            <span id="modalCategory" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1"></span>
+            <h3 id="modalTitle" class="text-xl font-extrabold text-slate-950 dark:text-white leading-tight"></h3>
+          </div>
+        </div>
+        <button id="btnCloseModal" type="button" aria-label="Cerrar detalle"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 text-sm">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Problema Resuelto</h4>
+          <p id="modalProblem" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Funcionalidades Clave</h4>
+          <ul id="modalFeatures" class="space-y-2 text-slate-700 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200/80 dark:border-slate-800">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Entradas de Datos</h4>
+            <div id="modalInputs" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200/80 dark:border-slate-800">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Salidas / Entregables</h4>
+            <div id="modalOutputs" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Beneficio Principal</div>
+            <p id="modalBenefit" class="text-emerald-900 dark:text-emerald-200 mt-0.5 leading-relaxed font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Trayectoria Completa en GM Argentina (2010 – 2026)
+    const GM_TIMELINE = [
+      {
+        period: 'Feb 2010 – Feb 2011',
+        duration: '1 año',
+        title: 'Abastecimiento de Materiales (Línea)',
+        badge: 'Operación Planta',
+        accent: 'sky',
+        summary: 'Operación con towing y entrega de materiales en línea.',
+        description: 'Operación con towing llevando materiales a la línea de producción. Comprensión directa del flujo físico y urgencias de planta.',
+        highlights: [
+          'Operación diaria con towing abasteciendo líneas de producción.',
+          'Comprensión directa del ritmo, flujo físico y tiempos críticos de planta.',
+          'Gestión ágil de urgencias y comunicación directa con supervisores de línea.'
+        ]
+      },
+      {
+        period: '2011 – 2014',
+        duration: '3 años',
+        title: 'Grupo Soporte (Oficina — 3 años)',
+        badge: 'Access & MGO',
+        accent: 'blue',
+        summary: 'Programador Microsoft Access, MGO y soporte PPS.',
+        description: 'Programador de bases de datos Microsoft Access con desarrollos a medida para el día a día y la empresa. Herramientas de control de inventario, break point y scrap de materiales. Especialización en MGO y todas sus funcionalidades. Apoyo clave en la implementación de PPS (Production Pull System) para la entrega de materiales a la línea.',
+        highlights: [
+          'Desarrollo de bases de datos Microsoft Access a medida para la operación diaria.',
+          'Herramientas propias para control de inventario, break point y scrap de materiales.',
+          'Especialización integral en MGO y todas sus funcionalidades.',
+          'Apoyo clave en la implementación de PPS (Production Pull System) para abastecimiento.'
+        ]
+      },
+      {
+        period: '2014 – 2016',
+        duration: '2 años',
+        title: 'Regreso a la Línea (2 años)',
+        badge: 'Consolidación',
+        accent: 'amber',
+        summary: 'Refuerzo práctico en abastecimiento y procesos de línea.',
+        description: 'Consolidación operativa en planta, refuerzo del criterio práctico en abastecimiento y procesos de línea.',
+        highlights: [
+          'Consolidación del conocimiento operativo en el corazón de la planta.',
+          'Visión integral combinando la experiencia de sistemas con la realidad física.',
+          'Refuerzo del criterio práctico para anticipar desvíos y cuellos de botella.'
+        ]
+      },
+      {
+        period: '2016 – Abr 2026',
+        duration: '9 años',
+        title: 'Proyectos & Control de Inventario (Analista)',
+        badge: 'Especialización',
+        accent: 'indigo',
+        summary: 'Análisis integral, auditorías y proveedores consignados.',
+        description: 'Regreso a oficina/Grupo Soporte en proyectos y luego especialización total como Analista de Control de Inventario. Análisis de materiales, faltantes, diferencias de stock, auditorías y visitas a proveedores consignados, gestión de break point de piezas productivas y consignadas.',
+        highlights: [
+          'Participación en proyectos estratégicos en Grupo Soporte.',
+          'Especialización total como Analista de Control de Inventario.',
+          'Análisis de materiales, faltantes, diferencias de stock y auditorías.',
+          'Visitas a proveedores consignados y gestión de break point productivo y consignado.'
+        ]
+      },
+      {
+        period: 'May 2026 – Actualidad',
+        duration: 'Actual',
+        title: 'IMM Planning SAP & Soporte Innovation',
+        badge: 'Innovación',
+        accent: 'emerald',
+        summary: 'Planificación SAP, automatización y transformación digital.',
+        description: 'Transición estratégica al equipo de IMM para impulsar planificación SAP, automatización de reportes y transformación digital.',
+        highlights: [
+          'Planificación SAP y soporte estratégico al equipo de IMM.',
+          'Automatización de reportes recurrentes y eliminación de tareas manuales.',
+          'Creación y evolución de la Suite Centro de Control GPSC en HTML5/JS.'
+        ]
+      }
+    ];
+
+    const TL_ACCENTS = {
+      sky:     { dot: 'bg-sky-500', badge: 'bg-sky-500/15 text-sky-600 dark:text-sky-300', border: 'border-sky-500/50 dark:border-sky-400/50', ring: 'ring-sky-500/20' },
+      blue:    { dot: 'bg-blue-500', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-300', border: 'border-blue-500/50 dark:border-blue-400/50', ring: 'ring-blue-500/20' },
+      indigo:  { dot: 'bg-indigo-500', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300', border: 'border-indigo-500/50 dark:border-indigo-400/50', ring: 'ring-indigo-500/20' },
+      amber:   { dot: 'bg-amber-500', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300', border: 'border-amber-500/50 dark:border-amber-400/50', ring: 'ring-amber-500/20' },
+      emerald: { dot: 'bg-emerald-500', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300', border: 'border-emerald-500/50 dark:border-emerald-400/50', ring: 'ring-emerald-500/20' }
+    };
+
+    let activeGMStage = 0;
+
+    function renderGMTimeline() {
+      const stepsEl = document.getElementById('gmTimelineSteps');
+      const detailEl = document.getElementById('gmTimelineDetail');
+
+      stepsEl.innerHTML = GM_TIMELINE.map((stage, idx) => {
+        const a = TL_ACCENTS[stage.accent];
+        const isActive = idx === activeGMStage;
+        return `
+          <button type="button" data-gm-stage="${idx}"
+            class="gm-tl-btn w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 ${
+              isActive
+                ? `bg-white dark:bg-[#0f172a] ${a.border} ring-2 ${a.ring} shadow-soft`
+                : 'bg-white/60 dark:bg-[#0f172a]/50 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }">
+            <div class="flex flex-col items-center pt-1">
+              <span class="w-3.5 h-3.5 rounded-full ${a.dot} ${isActive ? 'scale-110 shadow-sm' : 'opacity-60'} transition-transform"></span>
+              ${idx < GM_TIMELINE.length - 1 ? '<span class="w-0.5 h-8 bg-slate-200 dark:bg-slate-800 mt-1.5"></span>' : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${stage.period}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${a.badge}">${stage.badge}</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-slate-950 dark:text-white mt-0.5">${stage.title}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${stage.summary}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const s = GM_TIMELINE[activeGMStage];
+      const a = TL_ACCENTS[s.accent];
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${a.badge}">${s.period}</span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Duración: ${s.duration}</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">${s.title}</h3>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${s.description}</p>
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Responsabilidades &amp; Logros Clave</h4>
+          <ul class="space-y-2.5">
+            ${s.highlights.map(h => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                <span class="w-5 h-5 rounded-full ${a.badge} flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                </span>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+
+      document.querySelectorAll('.gm-tl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGMStage = Number(btn.getAttribute('data-gm-stage'));
+          renderGMTimeline();
+        });
+      });
+    }
+
+    // 2. Camino Recorrido 2026 (4 Clickable Milestone Cards)
+    const MILESTONES_2026 = [
+      {
+        period: 'Ene – Abr 2026',
+        title: 'Cierre en Control de Inventario',
+        badge: 'Base Sólida',
+        accent: 'blue',
+        summary: 'Control total de materiales consignados y metodologías.',
+        description: 'Control total de materiales consignados y consolidación de metodologías de análisis.',
+        points: [
+          'Cierre ordenado de ciclo en Control de Inventario.',
+          'Estandarización de criterios de auditoría para materiales consignados.',
+          'Documentación de necesidades reales que luego inspiraron la Suite GPSC.'
+        ]
+      },
+      {
+        period: 'May 2026',
+        title: 'Inicio en Soporte & Innovation (IMM)',
+        badge: 'Transición',
+        accent: 'indigo',
+        summary: 'Incorporación a IMM Planning SAP con foco innovador.',
+        description: 'Incorporación al equipo de IMM Planning SAP con foco en innovación y mejora continua.',
+        points: [
+          'Desembarco en el equipo de IMM Planning SAP.',
+          'Enfoque en detectar oportunidades de automatización rápida.',
+          'Puente entre el conocimiento operativo de planta y las soluciones digitales.'
+        ]
+      },
+      {
+        period: 'May – Ago 2026',
+        title: 'Capacitación & Upskilling',
+        badge: 'Udemy & SAP',
+        accent: 'amber',
+        summary: 'SAP, Planning, Coding para SAP, Power BI e IA Generativa.',
+        description: 'Cursos en Udemy y formación intensiva en SAP, Planning, Coding para SAP, Power BI e IA Generativa.',
+        points: [
+          'Formación en SAP, Planning y Coding aplicado a SAP.',
+          'Cursos en Udemy de Power BI para visualización ejecutiva.',
+          'Cursos en Udemy de IA Generativa aplicada a prototipado y productividad.'
+        ]
+      },
+      {
+        period: 'Sep – Dic 2026',
+        title: 'Consolidación de la Suite GPSC',
+        badge: 'Impacto',
+        accent: 'emerald',
+        summary: 'Lanzamiento e iteración de 7 herramientas interactivas.',
+        description: 'Lanzamiento e iteración del ecosistema de 7 herramientas interactivas en HTML/JS/Excel.',
+        points: [
+          'Despliegue de los 7 módulos integrados para operación y auditoría.',
+          'Arquitectura local Zero-Server para máxima privacidad corporativa.',
+          'Exportación HTML embebida lista para reuniones y presentaciones.'
+        ]
+      }
+    ];
+
+    let activeMilestone = 0;
+
+    function renderMilestones2026() {
+      const gridEl = document.getElementById('milestones2026Grid');
+      const detailEl = document.getElementById('milestones2026Detail');
+
+      gridEl.innerHTML = MILESTONES_2026.map((m, idx) => {
+        const a = TL_ACCENTS[m.accent];
+        const isActive = idx === activeMilestone;
+        return `
+          <button type="button" data-m26="${idx}"
+            class="m26-btn text-left p-5 rounded-2xl border transition-all flex flex-col justify-between ${
+              isActive
+                ? `bg-white dark:bg-[#0f172a] ${a.border} ring-2 ${a.ring} shadow-soft`
+                : 'bg-slate-50/80 dark:bg-[#0b1120]/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${a.badge}">${m.badge}</span>
+                <span class="w-2.5 h-2.5 rounded-full ${a.dot} ${isActive ? 'scale-110' : 'opacity-50'}"></span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${m.period}</div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white mt-1 leading-snug">${m.title}</h3>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">${m.summary}</p>
+          </button>
+        `;
+      }).join('');
+
+      const m = MILESTONES_2026[activeMilestone];
+      const a = TL_ACCENTS[m.accent];
+      detailEl.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${a.badge}">${m.period}</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white mt-2">${m.title}</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Hito ${activeMilestone + 1} de 4</span>
+        </div>
+        <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${m.description}</p>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          ${m.points.map(pt => `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full ${a.dot} mt-1.5 flex-shrink-0"></span>
+              <span>${pt}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('.m26-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMilestone = Number(btn.getAttribute('data-m26'));
+          renderMilestones2026();
+        });
+      });
+    }
+
+    // 3. Suite de Herramientas — Centro de Control GPSC (7 modules)
+    const TOOLS = [
+      {
+        id: 'aprobaciones',
+        title: 'Tablero de Aprobaciones',
+        subtitle: 'HistApMRP / HistAp vs. PODetail',
+        category: 'PO & Proveedores',
+        accent: 'blue',
+        summary: 'Seguimiento de HistApMRP / HistAp vs. PODetail, alertas de demora aprobación-a-PO (>10 días, ventana 3 meses) y vista "Cantidad mayor a la aprobada".',
+        tags: ['HistApMRP', 'PODetail', 'Demora >10d'],
+        problem: 'Las aprobaciones históricas se encontraban distribuidas en planillas extensas, dificultando controlar desvíos de cantidad entre lo aprobado y lo emitido en PO o detectar atrasos.',
+        features: [
+          'Cruce automático de HistApMRP / HistAp contra PODetail.',
+          'Alertas de demora aprobación-a-PO (>10 días, ventana móvil de 3 meses).',
+          'Vista dedicada "Cantidad mayor a la aprobada" para auditoría.',
+          'Filtros ejecutivos por período y depósito.'
+        ],
+        inputs: ['HistApMRP (.xlsx)', 'HistAp (.xlsx)', 'PODetail (.xlsx)'],
+        outputs: ['Tablero de Aprobaciones', 'Alertas de Demora y Desvío'],
+        benefit: 'Asegura cumplimiento en el proceso de compras y reduce significativamente el tiempo de auditoría.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" /></svg>`
+      },
+      {
+        id: 'inventarios',
+        title: 'Monitor de Inventarios & Movimientos',
+        subtitle: 'MB51 + AR RO-WE-WF',
+        category: 'Inventario & SAP',
+        accent: 'sky',
+        summary: 'Cruce de MB51 y AR RO-WE-WF, aging de stock, movimientos 101 vs. 291, filtros de stock inmovilizado (sin Bulk ni X) y valuación ARS/USD.',
+        tags: ['MB51', 'AR RO-WE-WF', 'ARS/USD'],
+        problem: 'Cruzar movimientos de stock y detectar capital inmovilizado requería manipulaciones manuales lentas y propensas a error.',
+        features: [
+          'Cruce integrado de SAP MB51 y AR RO-WE-WF.',
+          'Análisis de aging de stock y comparativo de movimientos 101 vs. 291.',
+          'Filtros de stock inmovilizado excluyendo materiales Bulk y X.',
+          'Valuación consolidada en ARS / USD.'
+        ],
+        inputs: ['SAP MB51 (.xlsx)', 'AR RO-WE-WF (.xlsx)'],
+        outputs: ['Monitor de Aging y Flujos', 'Valuación ARS/USD'],
+        benefit: 'Visibilidad inmediata de desvíos de consumo y oportunidades concretas de optimización de inventario.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>`
+      },
+      {
+        id: 'statuspo',
+        title: 'Status PO, Demoras & Auditoría SolPed',
+        subtitle: 'Trazabilidad & Buscador SolPed',
+        category: 'PO & Proveedores',
+        accent: 'indigo',
+        summary: 'Trazabilidad de órdenes de compra, buscador de SolPed, ingresos próximos 7 días y resumen por responsable.',
+        tags: ['SolPed', 'Próximos 7d', 'PO'],
+        problem: 'Dar trazabilidad rápida a órdenes de compra, localizar una SolPed o anticipar ingresos de la semana exigía revisar múltiples planillas por separado.',
+        features: [
+          'Trazabilidad completa de órdenes de compra.',
+          'Buscador rápido de SolPed con información clave.',
+          'Proyección de ingresos para los próximos 7 días.',
+          'Resumen ejecutivo por responsable.'
+        ],
+        inputs: ['PODetail (.xlsx)', 'HistAp (.xlsx)'],
+        outputs: ['Panel por Responsable', 'Consulta SolPed', 'Agenda 7 días'],
+        benefit: 'Agiliza el seguimiento diario del equipo y previene atrasos críticos en el abastecimiento.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+      },
+      {
+        id: 'transicion',
+        title: 'Tracker de Transición de Proveedores',
+        subtitle: 'HAAS → SAEAR, PPE & Klüber',
+        category: 'PO & Proveedores',
+        accent: 'emerald',
+        summary: 'Seguimiento de migración y cobertura de stock en transiciones operativas (ej. HAAS hacia SAEAR, PPE y Klüber).',
+        tags: ['HAAS → SAEAR', 'Cobertura', 'Migración'],
+        problem: 'Monitorear la migración progresiva de materiales desde proveedores anteriores hacia nuevos esquemas exigía un tablero claro de avance y riesgo de quiebre.',
+        features: [
+          'Seguimiento visual de migración de proveedores (HAAS hacia SAEAR, PPE y Klüber).',
+          'Control integrado de cobertura de stock durante la transición.',
+          'Indicadores de avance claros para reuniones de seguimiento.'
+        ],
+        inputs: ['Base de Transición (.xlsx)', 'Stock Actual'],
+        outputs: ['Panel de Migración', 'Estado de Cobertura'],
+        benefit: 'Asegura una transición ordenada y transparente minimizando riesgos de desabastecimiento.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>`
+      },
+      {
+        id: 'autoreporte',
+        title: 'Autoreporte',
+        subtitle: 'Consumo por Producción Vehicular',
+        category: 'Automatización & Reportes',
+        accent: 'amber',
+        summary: 'Generación ágil de reportes ejecutivos y gráficos de consumo de materiales por producción vehicular.',
+        tags: ['Reportes', 'Gráficos', 'Consumo'],
+        problem: 'Armar reportes ejecutivos de consumo de materiales en relación con la producción vehicular demandaba tiempo repetitivo de consolidación y formato.',
+        features: [
+          'Generación ágil de reportes ejecutivos listos para compartir.',
+          'Gráficos visuales de consumo de materiales por producción vehicular.',
+          'Estructura autocontenida sin dependencias de servidores.'
+        ],
+        inputs: ['Datos de Consumo (.xlsx)', 'Producción Vehicular'],
+        outputs: ['Reporte Ejecutivo HTML', 'Gráficos de Consumo'],
+        benefit: 'Estandariza la presentación de resultados y reduce drásticamente el tiempo de armado.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>`
+      },
+      {
+        id: 'flowexpress',
+        title: 'FlowExpress',
+        subtitle: 'Flujos Operativos & Estandarización',
+        category: 'Automatización & Reportes',
+        accent: 'violet',
+        summary: 'Agilización de flujos operativos, trazabilidad y estandarización de procesos de carga y consulta.',
+        tags: ['Flujos', 'Trazabilidad', 'Carga Rápida'],
+        problem: 'Los procesos repetitivos de carga y consulta de información necesitaban un esquema más ágil, estandarizado y trazable.',
+        features: [
+          'Agilización de flujos operativos de carga y consulta.',
+          'Estandarización de pasos para reducir errores manuales.',
+          'Trazabilidad clara de cada etapa del proceso.'
+        ],
+        inputs: ['Archivos SAP / Excel (.xlsx)'],
+        outputs: ['Flujo Estandarizado', 'Datos Procesados'],
+        benefit: 'Aumenta la eficiencia operativa y simplifica la adopción por parte de todo el equipo.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>`
+      },
+      {
+        id: 'focusboard',
+        title: 'FocusBoard',
+        subtitle: 'Tablero Ejecutivo de Prioridades',
+        category: 'Automatización & Reportes',
+        accent: 'rose',
+        summary: 'Tablero ejecutivo de prioridades, pendientes críticos y control visual para seguimiento en reuniones.',
+        tags: ['Prioridades', 'Reuniones', 'Visual'],
+        problem: 'Con múltiples frentes en simultáneo, resultaba clave contar con un tablero visual limpio para alinear prioridades y pendientes críticos en cada reunión.',
+        features: [
+          'Tablero ejecutivo enfocado en prioridades clave.',
+          'Visibilidad inmediata de pendientes críticos.',
+          'Diseño limpio optimizado para proyectar en reuniones.'
+        ],
+        inputs: ['Prioridades y Pendientes'],
+        outputs: ['Vista Ejecutiva de Seguimiento'],
+        benefit: 'Mejora el foco, la alineación y la velocidad de toma de decisiones del equipo.',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z" /></svg>`
+      }
+    ];
+
+    const ACCENT_MAP = {
+      blue:    { bg: 'bg-blue-50 dark:bg-blue-900/40', text: 'text-blue-700 dark:text-blue-300', badge: 'bg-blue-100/80 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300' },
+      sky:     { bg: 'bg-sky-50 dark:bg-sky-900/40', text: 'text-sky-700 dark:text-sky-300', badge: 'bg-sky-100/80 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300' },
+      indigo:  { bg: 'bg-indigo-50 dark:bg-indigo-900/40', text: 'text-indigo-700 dark:text-indigo-300', badge: 'bg-indigo-100/80 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300' },
+      emerald: { bg: 'bg-emerald-50 dark:bg-emerald-900/40', text: 'text-emerald-700 dark:text-emerald-300', badge: 'bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300' },
+      amber:   { bg: 'bg-amber-50 dark:bg-amber-900/40', text: 'text-amber-700 dark:text-amber-300', badge: 'bg-amber-100/80 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' },
+      violet:  { bg: 'bg-violet-50 dark:bg-violet-900/40', text: 'text-violet-700 dark:text-violet-300', badge: 'bg-violet-100/80 dark:bg-violet-900/50 text-violet-800 dark:text-violet-300' },
+      rose:    { bg: 'bg-rose-50 dark:bg-rose-900/40', text: 'text-rose-700 dark:text-rose-300', badge: 'bg-rose-100/80 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300' }
+    };
+
+    let activeCategory = 'Todas';
+    let searchQuery = '';
+
+    const gridEl = document.getElementById('toolsGrid');
+    const emptyEl = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const filterTabs = document.querySelectorAll('.tab-btn');
+
+    function renderTools() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = TOOLS.filter(tool => {
+        const matchCat = activeCategory === 'Todas' || tool.category === activeCategory;
+        const matchSearch = !q ||
+          tool.title.toLowerCase().includes(q) ||
+          tool.subtitle.toLowerCase().includes(q) ||
+          tool.summary.toLowerCase().includes(q) ||
+          tool.category.toLowerCase().includes(q) ||
+          tool.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      filtered.forEach(tool => {
+        const a = ACCENT_MAP[tool.accent] || ACCENT_MAP.blue;
+        const card = document.createElement('article');
+        card.className = 'group bg-white dark:bg-[#0f172a] rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 shadow-sm hover:shadow-soft transition-all duration-200 flex flex-col justify-between cursor-pointer';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl ${a.bg} ${a.text} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                ${tool.icon}
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${a.badge}">
+                ${tool.category}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+              ${tool.title}
+            </h3>
+            <div class="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-0.5 mb-3">${tool.subtitle}</div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              ${tool.summary}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${tool.tags.slice(0, 2).map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform flex-shrink-0">
+              Ver detalle
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openModal(tool));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(tool);
+          }
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    filterTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        filterTabs.forEach(b => {
+          b.className = 'tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-[#0f172a] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+        btn.className = 'tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-700 text-white dark:bg-blue-600 shadow-sm';
+        renderTools();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTools();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      activeCategory = 'Todas';
+      filterTabs[0].click();
+    });
+
+    // Modal
+    const modal = document.getElementById('detailModal');
+    const btnCloseModal = document.getElementById('btnCloseModal');
+
+    function openModal(tool) {
+      const a = ACCENT_MAP[tool.accent] || ACCENT_MAP.blue;
+      const iconWrap = document.getElementById('modalIconWrap');
+      iconWrap.className = `w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${a.bg} ${a.text}`;
+      iconWrap.innerHTML = tool.icon;
+
+      const catEl = document.getElementById('modalCategory');
+      catEl.className = `inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${a.badge}`;
+      catEl.textContent = tool.category;
+
+      document.getElementById('modalTitle').textContent = tool.title;
+      document.getElementById('modalProblem').textContent = tool.problem;
+      document.getElementById('modalBenefit').textContent = tool.benefit;
+
+      document.getElementById('modalFeatures').innerHTML = tool.features.map(f => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalInputs').innerHTML = tool.inputs.map(i =>
+        `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">${i}</span>`
+      ).join('');
+
+      document.getElementById('modalOutputs').innerHTML = tool.outputs.map(o =>
+        `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/40 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300">${o}</span>`
+      ).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    btnCloseModal.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    // Theme Toggle
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Presentation Mode Toggle
+    const btnPresentation = document.getElementById('btnPresentation');
+    const textPresentation = document.getElementById('textPresentation');
+
+    btnPresentation.addEventListener('click', async () => {
+      document.body.classList.toggle('presentation-mode');
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          textPresentation.textContent = 'Salir Presentación';
+        } else {
+          await document.exitFullscreen();
+          textPresentation.textContent = 'Modo Presentación';
+        }
+      } catch (err) {
+        textPresentation.textContent = document.body.classList.contains('presentation-mode')
+          ? 'Salir Foco'
+          : 'Modo Presentación';
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        document.body.classList.remove('presentation-mode');
+        textPresentation.textContent = 'Modo Presentación';
+      }
+    });
+
+    // Init
+    renderGMTimeline();
+    renderMilestones2026();
+    renderTools();
+  </script>
+</body>
+</html>
